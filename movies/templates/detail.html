@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+    <style>
+        body {
+            background-color: #0E1117;
+            color: white;
+            font-family: Arial;
+        }
+        .container {
+            padding: 20px;
+        }
+        img {
+            width: 300px;
+            border-radius: 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        a {
+            color: red;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a href="/">⬅ Back</a>
+
+    <h1>{{ movie.title }}</h1>
+
+    <img src="https://image.tmdb.org/t/p/w500/{{ movie.poster_path }}">
+
+    <p><b>⭐ Rating:</b> {{ movie.vote_average }}</p>
+    <p>{{ movie.overview }}</p>
+
+    <a href="https://www.youtube.com/results?search_query={{ movie.title }} trailer" target="_blank">
+        ▶ Watch Trailer
+    </a>
+
+    <h2>🎯 Recommended Movies</h2>
+
+    <div class="grid">
+        {% for m in similar_movies %}
+            <div>
+                <a href="/movie/{{ m.id }}/">
+                    <img src="https://image.tmdb.org/t/p/w500/{{ m.poster_path }}">
+                </a>
+                <p>{{ m.title }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

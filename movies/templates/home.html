@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Movie App</title>
+    <style>
+        body {
+            background-color: #0E1117;
+            color: white;
+            font-family: Arial;
+        }
+        h1 {
+            text-align: center;
+            color: red;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            text-align: center;
+        }
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+    <h1 class="logo">Watch<span>X</span></h1>
+
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search movie..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+</div>
+</form>
+
+<h1>
+    {% if query %}
+        🔍 Results for "{{ query }}"
+    {% else %}
+        🎬 Trending Movies
+    {% endif %}
+</h1>
+<div class="hero-slider">
+
+    {% for movie in movies %}
+    <div class="slide">
+        <img src="https://image.tmdb.org/t/p/original/{{ movie.backdrop_path }}">
+
+        <div class="hero-text">
+            <h2>{{ movie.title }}</h2>
+            <p>{{ movie.overview|slice:":150" }}...</p>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+<div class="grid">
+    {% for movie in movies %}
+        <div class="card">
+
+            <!-- CLICKABLE POSTER -->
+            <a href="/movie/{{ movie.id }}/">
+                <img src="https://image.tmdb.org/t/p/w500/{{ movie.poster_path }}">
+            </a>
+
+            <p>{{ movie.title }}</p>
+
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

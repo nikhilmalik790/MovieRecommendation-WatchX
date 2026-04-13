@@ -1,0 +1,165 @@
+/* 🌙 Dark Theme */
+body {
+    background-color: #0E1117;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+}
+
+/* 🔥 Header */
+h1 {
+    text-align: center;
+    color: #E50914;
+    margin-top: 20px;
+}
+
+/* 🔍 Search Bar */
+form {
+    text-align: center;
+    margin: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 300px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    background-color: #E50914;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #b20710;
+}
+
+/* 🎬 Grid Layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 20px;
+}
+
+/* 🎥 Movie Card */
+.card {
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* ✨ Hover Effect */
+.card:hover {
+    transform: scale(1.08);
+}
+
+/* 🎯 Title */
+.card p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+.hero {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+.hero-text {
+    position: absolute;
+    top: 30%;
+    left: 50px;
+}
+/* 🎬 HERO SLIDER */
+.hero-slider {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: slideShow 20s infinite;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+/* 🎯 TEXT */
+.hero-text {
+    position: absolute;
+    top: 30%;
+    left: 50px;
+}
+
+/* 🔥 Animation */
+@keyframes slideShow {
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    25% { opacity: 1; }
+    30% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Delay for each slide */
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 4s; }
+.slide:nth-child(3) { animation-delay: 8s; }
+.slide:nth-child(4) { animation-delay: 12s; }
+.slide:nth-child(5) { animation-delay: 16s; }
+/* 🔝 NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+/* 🎬 LOGO */
+.logo {
+    font-size: 40px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ffffff, #E50914);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 🔍 SEARCH */
+.navbar input {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+.navbar button {
+    padding: 10px;
+    background-color: #E50914;
+    border: none;
+    color: white;
+    border-radius: 6px;
+}
